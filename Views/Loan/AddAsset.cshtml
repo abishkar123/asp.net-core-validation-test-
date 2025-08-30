@@ -1,0 +1,54 @@
+﻿@model LoanApp.Models.AssetViewModel
+
+@using (Html.BeginForm())
+{
+    <div>
+        <label>Car Model:</label>
+        @Html.TextBoxFor(m => m.CarModel, new { @class = "form-control" })
+    </div>
+
+    <div style="margin-top:10px;">
+        <label>
+            @Html.CheckBoxFor(m => m.IsShared, new { @id = "isShared" })
+            Shared Asset?
+        </label>
+    </div>
+
+    <div id="applicantsSection" style="display:none; margin-top:10px; border:1px solid #ccc; padding:10px;">
+        <h4>Select Applicants:</h4>
+        @for (int i = 0; i < Model.Applicants.Count; i++)
+        {
+            <label>
+                @Html.CheckBoxFor(m => m.Applicants[i].IsSelected, new { @class = "applicantCheckbox" })
+                @Html.HiddenFor(m => m.Applicants[i].ApplicantId)
+                @Model.Applicants[i].Name
+            </label>
+    
+            <br />
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="margin-top:10px;">Save</button>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sharedCheckbox = document.getElementById("isShared");
+        const applicantsSection = document.getElementById("applicantsSection");
+        const applicantCheckboxes = document.querySelectorAll(".applicantCheckbox");
+
+        function toggleApplicants() {
+            if (sharedCheckbox.checked) {
+                applicantsSection.style.display = "block";
+            } else {
+                applicantsSection.style.display = "none";
+                applicantCheckboxes.forEach(cb => cb.checked = false);
+            }
+        }
+
+        sharedCheckbox.addEventListener("change", toggleApplicants);
+
+        // Run once on page load (in case DB had Shared = true)
+        toggleApplicants();
+    });
+</script>

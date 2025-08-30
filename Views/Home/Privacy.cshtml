@@ -1,0 +1,112 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Validation Example</title>
+    <style>
+        .error-icon {
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .applicant-row {
+            margin-bottom: 5px;
+        }
+    </style>
+    <script>
+        // Toggle shared applicant icon when checkbox clicked
+        function toggleSharedIcon() {
+            var checkboxes = document.querySelectorAll('.sharedApplicant');
+            var icon = document.getElementById('SharedApplicants1_rvAtLeastOneApplicant');
+            var anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            icon.style.display = anyChecked ? 'none' : 'inline';
+        }
+
+        // Validate form on submit
+        function validateForm(event) {
+            var isValid = true;
+
+            // Validate Test input
+            var testInput = document.getElementById('testInput').value.trim();
+            var testIcon = document.getElementById('inputErrorIcon');
+            if (testInput === "") {
+                testIcon.style.display = "inline";
+                isValid = false;
+            } else {
+                testIcon.style.display = "none";
+            }
+
+            // Validate shared applicants
+            var checkboxes = document.querySelectorAll('.sharedApplicant');
+            var anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            var sharedIcon = document.getElementById('SharedApplicants1_rvAtLeastOneApplicant');
+            if (!anyChecked) {
+                sharedIcon.style.display = "inline";
+                isValid = false;
+            } else {
+                sharedIcon.style.display = "none";
+            }
+
+            // Show global error message if any error
+            var globalError = document.getElementById('globalError');
+            if (!isValid) {
+                globalError.style.display = "block";
+                event.preventDefault();
+            } else {
+                globalError.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <form onsubmit="validateForm(event)">
+
+        <h3>Shared Applicants</h3>
+        <div class="applicant-row">
+            <input type="checkbox" class="sharedApplicant" id="applicant1" onclick="toggleSharedIcon()" />
+            <label for="applicant1">FirstName380303 LastName380303</label>
+        </div>
+        <div class="applicant-row">
+            <input type="checkbox" class="sharedApplicant" id="applicant2" onclick="toggleSharedIcon()" />
+            <label for="applicant2">FirstName380493 LastName380493</label>
+        </div>
+        <div class="applicant-row">
+            <input type="checkbox" class="sharedApplicant" id="applicant3" onclick="toggleSharedIcon()" />
+            <label for="applicant3">Test Test</label>
+        </div>
+
+        <span id="SharedApplicants1_rvAtLeastOneApplicant">
+            <img src="~/images/errorS.gif" class="error-icon"
+                 onclick="alert('Please select at least one applicant of this application')" />
+        </span>
+
+        <br /><br />
+
+        <h3>Test Input</h3>
+        <input type="text" id="testInput" name="testInput" />
+        <span id="inputErrorIcon" style="display:none;">
+            <img src="~/images/errorS.gif" class="error-icon"
+                 onclick="alert('Please enter a value for this field')" />
+        </span>
+
+        <br /><br />
+        <button type="submit">Submit</button>
+
+        <div id="globalError" class="error-message">
+            Please fix the errors above before submitting the form.
+        </div>
+    </form>
+</body>
+</html>
